@@ -46,5 +46,22 @@ class ArticleViewModel extends ChangeNotifier {
   Exception? error;
   bool isLoading = false;
 
-  ArticleViewModel(this.model);
+  ArticleViewModel(this.model) {
+    fetchArticle();
+  }
+
+  Future<void> fetchArticle() async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      summary = await model.getRandomArticleSummary();
+      error = null;
+    } on HttpException catch (e) {
+      error = e;
+      summary = null;
+    }
+    isLoading = false;
+    notifyListeners();
+
+  }
 }
