@@ -36,6 +36,6 @@ class ArticleModel {
       throw const HttpException('Failed to update resource');
     }
 
-    throw UnimplementedError();
+    return Summary.fromJson(jsonDecode(response.body) as Map<String, Object?>);
   }
 }
