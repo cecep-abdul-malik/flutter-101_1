@@ -39,3 +39,12 @@ class ArticleModel {
     return Summary.fromJson(jsonDecode(response.body) as Map<String, Object?>);
   }
 }
+
+class ArticleViewModel extends ChangeNotifier {
+  final ArticleModel model;
+  Summary? summary;
+  Exception? error;
+  bool isLoading = false;
+
+  ArticleViewModel(this.model);
+}
